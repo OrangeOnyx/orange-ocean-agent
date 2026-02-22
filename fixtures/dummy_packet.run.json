@@ -1,0 +1,51 @@
+{
+  "request": {
+    "title": "Dummy Evidence Packet Fixture",
+    "run_purpose": "Integration test for internal/external packet generation",
+    "prepared_for": "Architecture Review",
+    "prepared_by": "Orange Ocean, LLC",
+    "summary": "This fixture is used to validate hashing, approvals, and exhibit append/stamping.",
+    "timeline": [
+      {
+        "date": "2026-02-01",
+        "event": "Incident reported"
+      },
+      {
+        "date": "2026-02-02",
+        "event": "Initial documentation collected"
+      },
+      {
+        "date": "2026-02-03",
+        "event": "Packet drafted for internal review"
+      }
+    ],
+    "evidence_index": [
+      {
+        "id": "E-001",
+        "title": "Photo evidence (dummy)",
+        "notes": "See Exhibit B"
+      },
+      {
+        "id": "E-002",
+        "title": "PDF report (dummy)",
+        "notes": "See Exhibit A"
+      }
+    ],
+    "exhibits": [
+      {
+        "exhibit_id": "A",
+        "title": "Dummy PDF Exhibit",
+        "type": "pdf",
+        "asset_ref": "sample_exhibit_a.pdf",
+        "date": "2026-02-02"
+      },
+      {
+        "exhibit_id": "B",
+        "title": "Dummy Image Exhibit",
+        "type": "image",
+        "asset_ref": "sample_exhibit_b.jpg",
+        "date": "2026-02-02"
+      }
+    ]
+  }
+}
