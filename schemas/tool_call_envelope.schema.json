@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orange-ocean:tool_call_envelope",
+  "title": "ToolCallEnvelope",
+  "description": "Wraps a single tool invocation request with tier classification and run binding.",
+  "type": "object",
+  "required": ["envelope_id", "run_id", "tool_name", "tier", "parameters"],
+  "additionalProperties": false,
+  "properties": {
+    "envelope_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this envelope (UUID recommended)."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The run this envelope is bound to."
+    },
+    "tool_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the tool to invoke."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["observe", "execute"],
+      "description": "observe = read-only / safe; execute = mutating / requires approval gate."
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Arbitrary key-value parameters passed to the tool."
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp when the envelope was created."
+    }
+  }
+}

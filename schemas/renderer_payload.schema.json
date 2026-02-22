@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orange-ocean:renderer_payload",
+  "title": "RendererPayload",
+  "description": "Input to the PDF renderer specifying which template to render and with what data.",
+  "type": "object",
+  "required": ["run_id", "template", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The run this render is associated with."
+    },
+    "template": {
+      "type": "string",
+      "enum": ["cover_page", "timeline", "evidence_index"],
+      "description": "Which PDF template to render."
+    },
+    "data": {
+      "type": "object",
+      "description": "Template-specific data object passed to the renderer."
+    }
+  }
+}

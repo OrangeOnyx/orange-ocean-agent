@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orange-ocean:run",
+  "title": "RunRequest",
+  "description": "Top-level fixture format for initiating a governance-controlled packet assembly run.",
+  "type": "object",
+  "required": ["request"],
+  "additionalProperties": false,
+  "properties": {
+    "request": {
+      "type": "object",
+      "required": [
+        "title",
+        "run_purpose",
+        "prepared_for",
+        "prepared_by",
+        "summary",
+        "timeline",
+        "evidence_index",
+        "exhibits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable title for this packet."
+        },
+        "run_purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Purpose statement for why this run was initiated."
+        },
+        "prepared_for": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Audience or recipient of the packet."
+        },
+        "prepared_by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Organization or individual preparing the packet."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Narrative summary included on the cover page."
+        },
+        "timeline": {
+          "type": "array",
+          "description": "Ordered list of dated events to include in the timeline section.",
+          "items": {
+            "type": "object",
+            "required": ["date", "event"],
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "ISO-8601 date (YYYY-MM-DD)."
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Description of the event."
+              }
+            }
+          }
+        },
+        "evidence_index": {
+          "type": "array",
+          "description": "Ordered list of evidence items for the index section.",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "notes"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Unique evidence identifier (e.g. E-001)."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notes": {
+                "type": "string",
+                "description": "Free-text reference note (e.g. 'See Exhibit B')."
+              }
+            }
+          }
+        },
+        "exhibits": {
+          "type": "array",
+          "description": "List of exhibit assets to process and append.",
+          "items": {
+            "type": "object",
+            "required": ["exhibit_id", "title", "type", "asset_ref", "date"],
+            "additionalProperties": false,
+            "properties": {
+              "exhibit_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Short label used in exhibit header (e.g. 'A', 'B')."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": ["pdf", "image"],
+                "description": "Asset format — determines processing path."
+              },
+              "asset_ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Filename relative to the assets/ directory."
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "ISO-8601 date the exhibit was created/collected."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
